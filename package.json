@@ -1,0 +1,13 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "src/app/boot.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node ./src/app/boot.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
