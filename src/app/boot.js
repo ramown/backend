@@ -14,7 +14,7 @@ import { buildVoteController } from "../modules/vote/controller/voteController.j
 import { setupVoteRoutes } from "../modules/vote/routes/voteRoutes.js";
 
 function generateId() {
-    return Math.random().toString(36).slice(2);    
+    return Math.random().toString(36).slice(2);
 }
 
 const pollModule = buildPollModule({ idGenerator: generateId, eventBus });

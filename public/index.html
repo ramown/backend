@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Votações</title>
+    <link rel="stylesheet" href="/public/assets/css/style.css" />
+</head>
+
+<body>
+
+    <h1>Votações</h1>
+
+    <h2>Criar nova votação</h2>
+    <form id="createPollForm">
+        <input type="text" id="pollTitle" placeholder="Nome da votação" required />
+        <button type="submit">Criar</button>
+    </form>
+
+    <h2>Lista de votações</h2>
+    <ul id="pollList"></ul>
+
+    <script type="module" src="/public/assets/js/api.js"></script>
+    <script type="module" src="/public/assets/js/polls.js"></script>
+</body>
+
+</html>
