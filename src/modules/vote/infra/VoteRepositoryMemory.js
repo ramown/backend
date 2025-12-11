@@ -1,6 +1,6 @@
 import { VoteNotFoundError } from "../domain/errors.js";
 
-export class VotingRepositoryMemory {
+export class VoteRepositoryMemory {
     constructor() {
         this.votes = new Map();
     }
@@ -18,5 +18,11 @@ export class VotingRepositoryMemory {
 
     findAll() {
         return Array.from(this.votes.values());
+    }
+
+    findByPollId(pollId) {
+        return Array.from(this.votes.values()).filter(
+            (vote) => vote.pollId === pollId
+        );
     }
 }

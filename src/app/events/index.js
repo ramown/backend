@@ -3,7 +3,20 @@ import { eventBus } from "./event-bus.js";
 
 export const sseHub = new SSEHub();
 
-// Sempre que um voto for registrado → enviar via SSE
-eventBus.on("vote:registered", (vote) => {
-    sseHub.broadcast("vote-registered", vote);
+// voto criado → manda para canal da poll
+eventBus.on("vote:created", ({ pollId, vote }) => {
+    const channelId = `poll:${pollId}`;
+    sseHub.broadcast(channelId, "vote-created", vote);
+});
+
+// poll fechada → manda evento para canal da poll
+eventBus.on("poll:closed", ({ pollId }) => {
+    const channelId = `poll:${pollId}`;
+    sseHub.broadcast(channelId, "poll-closed", { pollId });
+});
+
+// opcional: poll criada → pode disparar algo
+eventBus.on("poll:created", ({ poll }) => {
+    const channelId = `poll:${poll.id}`;
+    sseHub.broadcast(channelId, "poll-created", poll);
 });
