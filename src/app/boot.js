@@ -7,7 +7,8 @@ import { buildVotingModule } from "../modules/voting/index.js";
 import { buildVotingController } from "../modules/voting/controller/votingController.js";
 import { setupVotingRoutes } from "../modules/voting/routes/votingRoutes.js";
 
-const eventBus = new EventEmitter();
+import { eventBus } from "./events/event-bus.js";
+import { sseHub } from "./events/index.js";
 
 function generateId() {
     return Math.random().toString(36).slice(2);
@@ -28,7 +29,7 @@ app.registerRoutes((router) => {
         text(res, 200, "Backend Hard-Coded OK!");
     });
 
-    setupVotingRoutes(router, votingController);
+    setupVotingRoutes(router, votingController, sseHub);
 });
 
 app.listen(env.PORT);

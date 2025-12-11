@@ -1,5 +1,6 @@
-import { json } from "../../../app/http/responses.js";
+import { json, notFound } from "../../../app/http/responses.js";
 import { parseBody } from "../../../shared/utils/parse-body.js";
+import { VoteNotFoundError } from "../domain/errors.js";
 
 export function buildVotingController(votingModule) {
     return {
@@ -7,6 +8,7 @@ export function buildVotingController(votingModule) {
             const votes = votingModule.listVotes.execute();
             return json(res, 200, votes);
         },
+
         getVote: (req, res, params) => {
             try {
                 const vote = votingModule.getVoteStatus.execute(params.id);
@@ -17,11 +19,6 @@ export function buildVotingController(votingModule) {
                 }
                 throw err;
             }
-        },
-
-        getVote: (req, res, params) => {
-            const vote = votingModule.getVoteStatus.execute(params.id);
-            return json(res, 200, vote);
         },
 
         createVote: async (req, res) => {
